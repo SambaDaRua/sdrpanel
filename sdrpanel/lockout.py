@@ -1,10 +1,26 @@
+import hashlib
 import math
 from datetime import timedelta
 
-from axes.helpers import get_client_cache_keys, get_cool_off
+from axes.helpers import get_client_cache_keys, get_client_username, get_cool_off
 from django.core.cache import cache
 from django.shortcuts import render
 from django.utils import timezone
+
+
+def _locks_key(username):
+    # En minúsculas: la base de datos no distingue mayúsculas en el usuario
+    digest = hashlib.sha256((username or '').lower().encode()).hexdigest()
+    return 'lockout-keys-' + digest
+
+
+def unlock_user(request, username):
+    """Quita los bloqueos del usuario desde cualquier IP."""
+    locks_key = _locks_key(username)
+    keys = set(cache.get(locks_key, ()))
+    # También los fallos sueltos desde la IP actual
+    keys.update(get_client_cache_keys(request, {'username': username}))
+    cache.delete_many([*keys, *('lockout-end-' + key for key in keys), locks_key])
 
 
 def lockout_response(request, original_response=None, credentials=None):
@@ -16,8 +32,13 @@ def lockout_response(request, original_response=None, credentials=None):
     """
     now = timezone.now()
     cool_off = get_cool_off(request)
-    key = 'lockout-end-' + get_client_cache_keys(request, credentials)[0]
-    cache.add(key, now + cool_off, timeout=math.ceil(cool_off.total_seconds()))
+    timeout = math.ceil(cool_off.total_seconds())
+    lock_key = get_client_cache_keys(request, credentials)[0]
+    key = 'lockout-end-' + lock_key
+    if cache.add(key, now + cool_off, timeout=timeout):
+        # Apunta el bloqueo en el usuario, para poder quitarlo desde otra IP
+        locks_key = _locks_key(get_client_username(request, credentials))
+        cache.set(locks_key, {lock_key, *cache.get(locks_key, ())}, timeout=timeout)
     end = cache.get(key) or now + cool_off
 
     seconds = max(math.ceil((end - now).total_seconds()), 1)

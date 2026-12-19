@@ -8,13 +8,15 @@ from django.contrib.auth import views as auth_views
 from actuaciones import views as actuaciones_views
 from actuaciones.feeds import ActuacionesFeed
 from django.views.static import serve
-from sdrpanel.views import CustomLogoutView
+from sdrpanel.views import CustomLogoutView, PasswordResetConfirmView
 
 
 urlpatterns = [
         re_path(r'^admin/', admin.site.urls),
         # Antes que django.contrib.auth.urls: su logout solo acepta POST
         re_path(r'^logout/$', CustomLogoutView.as_view(), name='sdrlogout'),
+        # También antes: además de cambiar la contraseña, quita el bloqueo
+        path('reset/<uidb64>/<token>/', PasswordResetConfirmView.as_view()),
         path('', include('django.contrib.auth.urls')),
         re_path(r'^$', actuaciones_views.index),
         re_path(r'^actuaciones/$', actuaciones_views.index),
