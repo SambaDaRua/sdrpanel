@@ -145,7 +145,9 @@ AXES_RESET_ON_SUCCESS = True
 AXES_HANDLER = 'axes.handlers.cache.AxesCacheHandler'
 AXES_ENABLE_ADMIN = False
 AXES_CLIENT_IP_CALLABLE = 'sdrpanel.client_ip.get_client_ip'
-AXES_LOCKOUT_TEMPLATE = 'registration/bloqueado.html'
+# Los intentos durante el bloqueo no lo alargan
+AXES_RESET_COOL_OFF_ON_FAILURE_DURING_LOCKOUT = False
+AXES_LOCKOUT_CALLABLE = 'sdrpanel.lockout.lockout_response'
 
 SMSUSER = None
 SMSPWD = None

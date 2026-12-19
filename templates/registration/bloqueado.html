@@ -22,7 +22,7 @@
 			<h1 class="title">Entrada bloqueada</h1>
 			<div class="entry">
 <div id='login'>
-<p class='error' align='center'>Demasiados intentos fallidos. Espera 30 minutos y vuelve a intentarlo.</p>
+<p class='error' align='center'>Demasiados intentos fallidos. Podrás volver a intentarlo en {{ minutes }} minuto{{ minutes|pluralize }}, a las {{ end|date:'H:i' }}.</p>
 <p align="center"><a href="/login/">Volver a la entrada</a></p>
 </div>
 
