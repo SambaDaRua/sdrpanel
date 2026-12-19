@@ -26,7 +26,9 @@ class samberoForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         self.request = kwargs.pop('request', None)
-        return super().__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
+        # Django 6.1 muestra por defecto "- Select an option -" sin traducir
+        self.fields['instrumento'].empty_label = '---------'
 
     def clean(self):
         super().clean()

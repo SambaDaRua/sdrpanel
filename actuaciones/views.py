@@ -1,7 +1,7 @@
 # Create your views here.
 from django.template import loader
 from django.http import HttpResponse
-from datetime import datetime
+from django.utils import timezone
 from actuaciones.models import actuaciones, samberos, contactos, instrumentos, relaciones
 from actuaciones.forms import samberoForm, RemoveDisableAccountForm
 from django.contrib.auth.decorators import login_required
@@ -25,7 +25,7 @@ def index(request):
         )
     if ('coche' in request.POST):
         actualiza_coche_actuacion(request.POST.get('id_actuacion'), user_id)
-    lista_proximas_actuaciones = actuaciones.objects.filter(fecha__gt=datetime.now()).order_by('fecha')
+    lista_proximas_actuaciones = actuaciones.objects.filter(fecha__gt=timezone.now()).order_by('fecha')
     lista_instrumentos = instrumentos.objects.all().order_by('id')
     lista_samberos = samberos.objects.filter(is_active=True).order_by('username')
     c = {

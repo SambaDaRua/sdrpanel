@@ -99,8 +99,6 @@ TIME_ZONE = 'Europe/Madrid'
 
 USE_I18N = True
 
-USE_L10N = True
-
 USE_TZ = True
 
 
@@ -110,8 +108,12 @@ USE_TZ = True
 STATIC_URL = '/static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'localhost'
+MAILERS = {
+    'default': {
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        'OPTIONS': {'host': 'localhost'},
+    },
+}
 DEFAULT_FROM_EMAIL = 'sdrpanel@test.sambadarua.org'
 EMAIL_SUBJECT_PREFIX = '[SDRPANEL]'
 SERVER_EMAIL = 'sdrpanel@test.sambadarua.org'
@@ -132,6 +134,6 @@ X_FRAME_OPTIONS = "SAMEORIGIN"
 LAST_ACTIVITY_INTERVAL_SECS = 600
 
 try:
-    from local_settings import *
+    from .local_settings import *
 except ImportError:
     pass

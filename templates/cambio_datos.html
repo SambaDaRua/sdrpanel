@@ -48,7 +48,7 @@
 
 			<form action="/cambio_datos/" method="POST">{% csrf_token %}
 <table class="listado">
-	{{ sambero_form }}
+	{{ sambero_form.as_table }}
 </table>
 <button type="submit">¡¡ Actualiza mis datos !!</button>
 <br/>
