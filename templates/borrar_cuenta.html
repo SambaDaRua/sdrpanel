@@ -48,7 +48,7 @@
 
 			<form id="borrar_usuario_form" action="/borrar_cuenta/" method="POST">{% csrf_token %}
 <table class="listado">
-	{{ borrar_cuenta_form }}
+	{{ borrar_cuenta_form.as_table }}
 </table>
 <button type="submit" id="borrar_usuario_button">¡¡ Confirmar !!</button>
 			</form>

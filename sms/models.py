@@ -43,7 +43,7 @@ class sms_multi(threading.Thread):
 
 	def run(self):
 		sem.acquire()
-		if re.match("^6\d{8}", self.numero):
+		if re.match(r"^6\d{8}", self.numero):
 			print('Enviando a ' '+34' + self.numero)
 			resultado = send_sms ('+34' + self.numero, self.texto)
 			self.newlog.respuesta = resultado

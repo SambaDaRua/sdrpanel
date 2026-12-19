@@ -1,4 +1,9 @@
-Django
-django-admin-rangefilter
-#dateutil
-django-ical
+Django>=6.1,<6.2
+django-admin-rangefilter>=0.15.0
+django-ical>=1.10.0
+python-dateutil>=2.9.0
+
+# Solo en producción (MariaDB, memcached y servidor de aplicación):
+# mysqlclient>=2.2.1
+# pymemcache>=4.0.0
+# gunicorn>=25.1.0
