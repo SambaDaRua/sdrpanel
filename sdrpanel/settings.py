@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/2.1/ref/settings/
 """
 
 import os
+from datetime import timedelta
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -42,6 +43,7 @@ INSTALLED_APPS = [
     'actuaciones',
     'sms',
     'rangefilter',
+    'axes',
 ]
 
 MIDDLEWARE = [
@@ -53,6 +55,14 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'actuaciones.middleware.LastUserActivityMiddleware',
+    # El último: devuelve la página de bloqueo
+    'axes.middleware.AxesMiddleware',
+]
+
+AUTHENTICATION_BACKENDS = [
+    # El primero: corta la entrada si hay bloqueo
+    'axes.backends.AxesStandaloneBackend',
+    'django.contrib.auth.backends.ModelBackend',
 ]
 
 
@@ -125,6 +135,17 @@ SEND_NOTIFICATION_EMAILS = True
 LOGIN_URL = '/login/'
 LOGOUT_URL = '/logout/'
 LOGIN_REDIRECT_URL = '/'
+
+# Límite de intentos de entrada (django-axes), por usuario e IP. Los contadores
+# van en la caché, así que no hacen falta sus tablas ni su parte del admin.
+AXES_FAILURE_LIMIT = 5
+AXES_COOLOFF_TIME = timedelta(minutes=30)
+AXES_LOCKOUT_PARAMETERS = [['username', 'ip_address']]
+AXES_RESET_ON_SUCCESS = True
+AXES_HANDLER = 'axes.handlers.cache.AxesCacheHandler'
+AXES_ENABLE_ADMIN = False
+AXES_CLIENT_IP_CALLABLE = 'sdrpanel.client_ip.get_client_ip'
+AXES_LOCKOUT_TEMPLATE = 'registration/bloqueado.html'
 
 SMSUSER = None
 SMSPWD = None
