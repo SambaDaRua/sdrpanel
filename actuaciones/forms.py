@@ -45,7 +45,7 @@ class samberoForm(forms.ModelForm):
                 self.add_error('newpassword2', forms.ValidationError('La contraseña nueva no puede estar vacía',
                                                                      code='new_passwords_blank'))
         elif newpassword1 and newpassword2 and newpassword1 == newpassword2:
-            userauth = authenticate(username=username, password=oldpassword)
+            userauth = authenticate(request=self.request, username=username, password=oldpassword)
             if userauth is None:
                 self.add_error('oldpassword', forms.ValidationError('Contraseña incorrecta.', code='wrong_password'))
 
