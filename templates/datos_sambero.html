@@ -13,7 +13,7 @@
 <body>
 <table>
 <tr><th>Nombre:</th><td>{{ sambero.first_name }} {{ sambero.last_name }}</td></tr>
-<tr><th>DNI:</th><td>{{ sambero.dni }}</td></tr>
+{% if usuario.is_superuser %}<tr><th>DNI:</th><td>{{ sambero.dni }}</td></tr>{% endif %}
 <tr><th>Teléfono:</th><td>{{ sambero.phone }}</td></tr>
 <tr><th>Móvil:</th><td>{{ sambero.movil }}</td></tr>
 <tr><th>Correo:</th><td>{{ sambero.email }}</td></tr>
