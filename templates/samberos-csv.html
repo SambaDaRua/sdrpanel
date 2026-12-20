@@ -1,18 +1,18 @@
 {% if lista_samberos %}
 "Samberas Activos"
-"Nombre","Apellidos","DNI","Teléfono","Móvil","Correo"
-{% for samb in lista_samberos %}"{{ samb.first_name|addslashes }}","{{ samb.last_name|addslashes }}","{{ samb.dni|addslashes }}","{{ samb.phone|addslashes }}","{{ samb.movil|addslashes }}","{{ samb.email|addslashes }}"
+"Nombre","Apellidos",{% if usuario.is_superuser %}"DNI",{% endif %}"Teléfono","Móvil","Correo"
+{% for samb in lista_samberos %}"{{ samb.first_name|addslashes }}","{{ samb.last_name|addslashes }}",{% if usuario.is_superuser %}"{{ samb.dni|addslashes }}",{% endif %}"{{ samb.phone|addslashes }}","{{ samb.movil|addslashes }}","{{ samb.email|addslashes }}"
 {% endfor %}
 {% endif %}
 {% if lista_samberos_backstage %}
 "Samberas Backstage"
-"Nombre","Apellidos","DNI","Teléfono","Móvil","Correo"
-{% for samb in lista_samberos_backstage %}"{{ samb.first_name|addslashes }}","{{ samb.last_name|addslashes }}","{{ samb.dni|addslashes }}","{{ samb.phone|addslashes }}","{{ samb.movil|addslashes }}","{{ samb.email|addslashes }}"
+"Nombre","Apellidos",{% if usuario.is_superuser %}"DNI",{% endif %}"Teléfono","Móvil","Correo"
+{% for samb in lista_samberos_backstage %}"{{ samb.first_name|addslashes }}","{{ samb.last_name|addslashes }}",{% if usuario.is_superuser %}"{{ samb.dni|addslashes }}",{% endif %}"{{ samb.phone|addslashes }}","{{ samb.movil|addslashes }}","{{ samb.email|addslashes }}"
 {% endfor %}
 {% endif %}
 {% if lista_samberos_antiguos %}
 "Antiguos Samberas"
-"Nombre","Apellidos","DNI","Teléfono","Móvil","Correo"
-{% for samb in lista_samberos_antiguos %}"{{ samb.first_name|addslashes }}","{{ samb.last_name|addslashes }}","{{ samb.dni|addslashes }}","{{ samb.phone|addslashes }}","{{ samb.movil|addslashes }}","{{ samb.email|addslashes }}"
+"Nombre","Apellidos",{% if usuario.is_superuser %}"DNI",{% endif %}"Teléfono","Móvil","Correo"
+{% for samb in lista_samberos_antiguos %}"{{ samb.first_name|addslashes }}","{{ samb.last_name|addslashes }}",{% if usuario.is_superuser %}"{{ samb.dni|addslashes }}",{% endif %}"{{ samb.phone|addslashes }}","{{ samb.movil|addslashes }}","{{ samb.email|addslashes }}"
 {% endfor %}
 {% endif %}

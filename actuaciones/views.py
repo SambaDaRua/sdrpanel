@@ -67,6 +67,7 @@ def datos_sambero(request, username):
     sambero = samberos.objects.get(username=username)
     c = {
         'sambero': sambero,
+        'usuario': request.user,
     }
     return render(request, 'datos_sambero.html', c)
 

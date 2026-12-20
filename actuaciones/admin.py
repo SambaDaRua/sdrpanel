@@ -21,6 +21,12 @@ class samberosAdmin(admin.ModelAdmin):
     list_filter = ('instrumento', 'is_active', 'backstage', ('last_login', DateRangeFilter))
     search_fields = ['username', 'first_name', 'last_name', 'email', 'movil', 'phone', 'instrumento__nombre']
 
+    def get_exclude(self, request, obj=None):
+        # El DNI solo lo ven los superusuarios
+        if request.user.is_superuser:
+            return self.exclude
+        return [*self.exclude, 'dni']
+
 
 admin.site.unregister(Group)
 admin.site.register(contactos)
